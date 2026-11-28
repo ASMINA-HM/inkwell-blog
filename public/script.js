@@ -42,7 +42,7 @@ function nav() {
   const on = (p) => (page === p ? "link on" : "link");
   $("#nav").innerHTML = `<a class="logo" href="index.html">Inkwell</a><nav aria-label="Main"><ul>
     <li><a class="${on("home")}" href="index.html">Home</a></li>
-    ${u ? `<li><a class="${on("dashboard")}" href="dashboard.html">Dashboard</a></li><li><a class="${on("create")}" href="create-blog.html">Write</a></li>
+    ${u ? `<li><a class="${on("dashboard")}" href="dashboard.html">Dashboard</a></li><li><a class="${on("create")}" href="create-blog.html">Write</a></li><li><a class="${on("profile")}" href="profile.html">Profile</a></li>
     <li><span class="av" title="${esc(u.name)}">${esc(initials(u.name))}</span></li><li><button class="btn sm ghost" id="logout">Log out</button></li>`
       : `<li><a class="${on("login")}" href="login.html">Log in</a></li><li><a class="btn sm" href="register.html">Register</a></li>`}
     <li><button class="icon" id="theme" aria-label="Toggle dark mode">${document.documentElement.dataset.theme === "dark" ? "☀️" : "🌙"}</button></li>
@@ -112,6 +112,7 @@ const pages = {
   },
 
   register() {
+    if (user()) { location.href = "dashboard.html"; return; }
     $("#password").oninput = (e) => {
       const v = e.target.value; let s = 0;
       if (v.length >= 6) s++; if (v.length >= 10) s++; if (/\d/.test(v) && /[a-z]/i.test(v)) s++; if (/[^a-z0-9]/i.test(v) || (/[A-Z]/.test(v) && /[a-z]/.test(v))) s++;
@@ -133,6 +134,7 @@ const pages = {
   },
 
   login() {
+    if (user()) { location.href = "dashboard.html"; return; }
     $("#loginForm").onsubmit = async (e) => {
       e.preventDefault();
       const email = $("#email").value.trim(), password = $("#password").value;
@@ -178,6 +180,40 @@ const pages = {
       refresh();
     };
     refresh();
+  },
+
+  // Module 05: user profile page (profile.html)
+  async profile() {
+    if (!need()) return;
+    let p;
+    try { p = await api("/profile"); } catch (e) { toast(e.message, "err"); return; }
+    const setMsg = (sel, m) => { const el = $(sel); el.textContent = m || ""; el.className = m ? "msg err" : "msg"; };
+    const fill = () => {
+      $("#pav").textContent = initials(p.name); $("#pname").textContent = p.name; $("#pemail").textContent = p.email;
+      $("#pjoined").textContent = "Member since " + p.joined; $("#pn").value = p.name;
+      $("#sPub").textContent = p.published; $("#sDraft").textContent = p.drafts; $("#sLike").textContent = p.likes; $("#sCom").textContent = p.comments;
+    };
+    fill();
+    $("#nameForm").onsubmit = async (e) => {
+      e.preventDefault(); setMsg("#nameMsg");
+      const name = $("#pn").value.trim();
+      if (!name) return setMsg("#nameMsg", "Enter your name.");
+      try {
+        const r = await api("/profile", "PUT", { name });
+        save("session", { name: r.user.name, email: r.user.email, token: r.token });
+        p.name = r.user.name; fill(); nav(); toast("Profile updated.");
+      } catch (err) { setMsg("#nameMsg", err.message); }
+    };
+    $("#pwForm").onsubmit = async (e) => {
+      e.preventDefault(); setMsg("#pwMsg");
+      const currentPassword = $("#cur").value, newPassword = $("#new").value;
+      if (!currentPassword || !newPassword) return setMsg("#pwMsg", "Fill in both password fields.");
+      if (newPassword.length < 6) return setMsg("#pwMsg", "New password must be at least 6 characters.");
+      if (newPassword !== $("#conf").value) return setMsg("#pwMsg", "New passwords do not match.");
+      try { await api("/profile", "PUT", { currentPassword, newPassword }); e.target.reset(); toast("Password changed."); }
+      catch (err) { setMsg("#pwMsg", err.message); }
+    };
+    $("#logout2").onclick = () => { localStorage.removeItem("session"); location.href = "index.html"; };
   },
 
   async create() {

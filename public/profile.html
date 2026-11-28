@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profile | Inkwell</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="profile">
+<header class="nav"><div class="wrap" id="nav"></div></header>
+<main class="wrap dash">
+<div class="dash-head"><div><h2>Your profile</h2><p class="sub" style="margin:0">Update your details and keep your account secure.</p></div>
+<button class="btn ghost" id="logout2" type="button">Log out</button></div>
+<div class="card" style="padding:24px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-bottom:24px">
+<span class="av" id="pav" style="width:64px;height:64px;font-size:1.4rem"></span>
+<div><h3 id="pname"></h3><p class="meta" id="pemail"></p><p class="meta" id="pjoined"></p></div></div>
+<div class="stats">
+<div class="card stat"><b id="sPub">0</b><span>Published</span></div>
+<div class="card stat"><b id="sDraft">0</b><span>Drafts</span></div>
+<div class="card stat"><b id="sLike">0</b><span>Likes received</span></div>
+<div class="card stat"><b id="sCom">0</b><span>Comments</span></div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px">
+<form class="card" id="nameForm" style="padding:24px" novalidate>
+<h3>Your name</h3>
+<label for="pn">Name</label><input id="pn" type="text" maxlength="60" autocomplete="name">
+<div class="msg" id="nameMsg"></div>
+<div class="actions"><button class="btn" type="submit">Save name</button></div>
+</form>
+<form class="card" id="pwForm" style="padding:24px" novalidate>
+<h3>Change password</h3>
+<label for="cur">Current password</label><input id="cur" type="password" autocomplete="current-password">
+<label for="new">New password</label><input id="new" type="password" autocomplete="new-password">
+<label for="conf">Confirm new password</label><input id="conf" type="password" autocomplete="new-password">
+<div class="msg" id="pwMsg"></div>
+<div class="actions"><button class="btn" type="submit">Change password</button></div>
+</form>
+</div>
+</main>
+<footer>&copy; 2026 Inkwell. Built with HTML, CSS and JavaScript.</footer>
+<script src="script.js"></script>
+</body>
+</html>

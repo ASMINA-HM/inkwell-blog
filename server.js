@@ -97,7 +97,7 @@ app.post("/api/login", wrap(async (req, res) => {
   const { email, password } = req.body || {};
   const u = isEmail(email) && (await User.findOne({ email: email.trim().toLowerCase() }));
   if (!u || typeof password !== "string" || !(await bcrypt.compare(password, u.password))) return res.status(401).json({ error: "Email or password is incorrect." });
-  const token = jwt.sign({ id: String(u._id), name: u.name, email: u.email }, SECRET, { expiresIn: "7d" });
+  const token = signToken(u);
   res.json({ token, user: { name: u.name, email: u.email } });
 }));
 
@@ -163,6 +163,40 @@ app.post("/api/posts/:id/comments", auth, wrap(async (req, res) => {
   p.comments.push({ name: req.user.name, text: text.slice(0, 500) });
   await p.save();
   res.status(201).json(view(p, req.user.id));
+}));
+
+/* ---------- profile routes (Module 05) ---------- */
+const profileView = (u, posts) => ({
+  name: u.name, email: u.email, joined: day(u.createdAt),
+  published: posts.filter((p) => p.status === "published").length,
+  drafts: posts.filter((p) => p.status === "draft").length,
+  likes: posts.reduce((n, p) => n + p.likes.length, 0),
+  comments: posts.reduce((n, p) => n + p.comments.length, 0),
+});
+const signToken = (u) => jwt.sign({ id: String(u._id), name: u.name, email: u.email }, SECRET, { expiresIn: "7d" });
+
+app.get("/api/profile", auth, wrap(async (req, res) => {
+  const u = await User.findById(req.user.id);
+  if (!u) return res.status(401).json({ error: "Please log in again." });
+  res.json(profileView(u, await Post.find({ author: u._id })));
+}));
+
+app.put("/api/profile", auth, wrap(async (req, res) => {
+  const u = await User.findById(req.user.id);
+  if (!u) return res.status(401).json({ error: "Please log in again." });
+  const { name, currentPassword, newPassword } = req.body || {};
+  if (name !== undefined) {
+    if (typeof name !== "string" || !name.trim() || name.trim().length > 60) return res.status(400).json({ error: "Enter a name up to 60 characters." });
+    u.name = name.trim();
+  }
+  if (newPassword !== undefined) {
+    if (typeof currentPassword !== "string" || !(await bcrypt.compare(currentPassword, u.password))) return res.status(400).json({ error: "Current password is incorrect." });
+    if (typeof newPassword !== "string" || newPassword.length < 6) return res.status(400).json({ error: "New password must be at least 6 characters." });
+    u.password = await bcrypt.hash(newPassword, 10);
+  }
+  await u.save();
+  await Post.updateMany({ author: u._id }, { authorName: u.name }); // keep old posts in sync with the new name
+  res.json({ message: "Profile updated.", token: signToken(u), user: { name: u.name, email: u.email } });
 }));
 
 /* ---------- frontend + errors ---------- */
