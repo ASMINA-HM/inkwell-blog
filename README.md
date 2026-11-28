@@ -37,3 +37,9 @@ npm start
 ## Database
 - `users`: name, email (unique), password (bcrypt hash)
 - `posts`: author, title, category, content, status, likes, comments, timestamps
+## Module 04: CRUD Operations
+- Create: write and publish a blog, or save it as a draft
+- Read: all blogs on the home page, and a details page for each blog
+- Update: edit a blog, or publish and unpublish it from the dashboard
+- Delete: remove a blog from the dashboard with a confirmation
+- Search and category filters on the home page and the dashboard
