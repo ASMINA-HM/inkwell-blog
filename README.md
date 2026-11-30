@@ -1,24 +1,64 @@
 # Inkwell - Full-Stack Blog Application
 
-Node.js + Express + MongoDB (Mongoose) REST API with JWT authentication and a vanilla JS frontend.
-Module 03: Database Integration - Codomax Internship.
+Inkwell is a blogging platform where people can write, publish and share blogs. It uses a Node.js and Express REST API with MongoDB, JWT authentication and a plain HTML, CSS and JavaScript frontend. Built during the Codomax Digital internship.
+
+**Live demo:** https://YOUR-APP-NAME.onrender.com
+
+> The demo runs on a free Render instance, so the first visit after a quiet period can take up to a minute to load.
 
 ## Features
 - Register and log in (passwords hashed with bcrypt, sessions with JWT)
-- Users and blog posts stored in MongoDB
-- Home page loads every blog from the database
-- Individual blog details page (`post.html?id=...`) with likes and comments
-- Dashboard to edit, publish/unpublish and delete your blogs
+- Write blogs with a category, save them as drafts or publish them
+- Home page with every published blog, search by title and category filters
+- Blog details page with likes and comments
+- Edit, publish, unpublish and delete your own blogs from the dashboard
+- Dashboard shows only the logged-in user's blogs and stats
+- Profile page: update your name and change your password
+- Protected routes: only the owner can edit or delete a blog
+- Responsive layout for phones, tablets and desktops, with light and dark themes
 
-## Setup
-1. Install Node.js and create a free MongoDB Atlas cluster.
-2. Copy `.env.example` to `.env` and paste your connection string into `MONGODB_URI`.
-3. Run:
+## Tech Stack
+- **Frontend:** HTML, CSS, vanilla JavaScript
+- **Backend:** Node.js, Express
+- **Database:** MongoDB Atlas with Mongoose
+- **Auth:** JSON Web Tokens, bcryptjs
+- **Hosting:** Render
+
+## Getting Started
+1. Install [Node.js](https://nodejs.org) and create a free [MongoDB Atlas](https://www.mongodb.com/atlas) cluster.
+2. Clone the repository and install the dependencies:
+   ```
+   git clone https://github.com/ASMINA-HM/inkwell-blog.git
+   cd inkwell-blog
+   npm install
+   ```
+3. Copy `.env.example` to `.env` and fill in your own values.
+4. Start the server:
+   ```
+   npm start
+   ```
+5. Open http://localhost:3000
+
+## Environment Variables
+| Name | Description |
+|---|---|
+| `MONGODB_URI` | MongoDB Atlas connection string |
+| `JWT_SECRET` | Long random text used to sign login tokens |
+| `PORT` | Server port (optional, defaults to 3000) |
+
+## Project Structure
 ```
-npm install
-npm start
+inkwell-blog/
+├── server.js          Express server, API routes, MongoDB models
+├── package.json
+├── .env.example
+└── public/            Frontend pages served by Express
+    ├── index.html, login.html, register.html
+    ├── dashboard.html, create-blog.html
+    ├── post.html, profile.html
+    ├── script.js, style.css
+    └── images/
 ```
-4. Open http://localhost:3000
 
 ## API
 | Method | Route | Auth | Description |
@@ -27,24 +67,21 @@ npm start
 | POST | `/api/login` | No | Returns `{token, user}` |
 | GET | `/api/posts` | Optional | All published posts |
 | GET | `/api/posts/mine` | Yes | Your posts, drafts included |
-| GET | `/api/posts/:id` | Optional | One post (details page) |
+| GET | `/api/posts/:id` | Optional | One post |
 | POST | `/api/posts` | Yes | Create a blog |
 | PUT | `/api/posts/:id` | Yes (owner) | Edit or publish/unpublish |
 | DELETE | `/api/posts/:id` | Yes (owner) | Delete |
 | POST | `/api/posts/:id/like` | Yes | Toggle like |
 | POST | `/api/posts/:id/comments` | Yes | Add a comment |
+| GET | `/api/profile` | Yes | Your profile and stats |
+| PUT | `/api/profile` | Yes | Update name or password |
 
 ## Database
 - `users`: name, email (unique), password (bcrypt hash)
 - `posts`: author, title, category, content, status, likes, comments, timestamps
-## Module 04: CRUD Operations
-- Create: write and publish a blog, or save it as a draft
-- Read: all blogs on the home page, and a details page for each blog
-- Update: edit a blog, or publish and unpublish it from the dashboard
-- Delete: remove a blog from the dashboard with a confirmation
-- Search and category filters on the home page and the dashboard
-## Module 05: Authentication & Dashboard
-- JWT login with protected API routes and a protected dashboard
-- Dashboard shows only the logged-in user's blogs
-- Profile page: update name, change password, view your stats
-- Log out from the navigation bar or the profile page
+
+## Deployment
+The app is deployed as a Render Web Service (build command `npm install`, start command `npm start`) with `MONGODB_URI` and `JWT_SECRET` set as environment variables. MongoDB Atlas allows connections from Render.
+
+## Author
+Built by ASMINA-HM as part of the Codomax Digital internship.
