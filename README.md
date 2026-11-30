@@ -43,3 +43,8 @@ npm start
 - Update: edit a blog, or publish and unpublish it from the dashboard
 - Delete: remove a blog from the dashboard with a confirmation
 - Search and category filters on the home page and the dashboard
+## Module 05: Authentication & Dashboard
+- JWT login with protected API routes and a protected dashboard
+- Dashboard shows only the logged-in user's blogs
+- Profile page: update name, change password, view your stats
+- Log out from the navigation bar or the profile page

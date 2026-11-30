@@ -102,3 +102,20 @@ footer{text-align:center;padding:28px;color:var(--muted);font-size:.9rem;border-
 .detail .inner{padding:28px}
 .detail h1{font-size:2rem;margin:10px 0 6px}
 .detail .content p{margin-bottom:14px;font-size:1.05rem}
+
+/* Mobile layout (Module 06) */
+@media(max-width:600px){
+.nav .wrap{padding-top:8px;padding-bottom:8px}
+.nav ul{gap:2px}
+.nav li a.link{padding:6px 8px;font-size:.92rem}
+.grid{grid-template-columns:1fr;gap:16px}
+.toolbar{margin:22px 0 16px}
+.detail{margin:20px auto 36px}
+.detail .inner{padding:20px}
+.detail h1{font-size:1.6rem}
+.form-box{margin:24px auto;padding:22px}
+.dash{padding:24px 0 40px}
+.stats{grid-template-columns:repeat(2,1fr);gap:12px}
+.row{padding:14px}
+#toasts{left:16px;right:16px;bottom:16px}
+}
