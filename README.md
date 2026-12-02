@@ -2,9 +2,7 @@
 
 Inkwell is a blogging platform where people can write, publish and share blogs. It uses a Node.js and Express REST API with MongoDB, JWT authentication and a plain HTML, CSS and JavaScript frontend. Built during the Codomax Digital internship.
 
-**Live demo:** https://YOUR-APP-NAME.onrender.com
-
-> The demo runs on a free Render instance, so the first visit after a quiet period can take up to a minute to load.
+**Live demo:** https://YOUR-APP-NAME.vercel.app
 
 ## Features
 - Register and log in (passwords hashed with bcrypt, sessions with JWT)
@@ -22,7 +20,7 @@ Inkwell is a blogging platform where people can write, publish and share blogs. 
 - **Backend:** Node.js, Express
 - **Database:** MongoDB Atlas with Mongoose
 - **Auth:** JSON Web Tokens, bcryptjs
-- **Hosting:** Render
+- **Hosting:** Vercel
 
 ## Getting Started
 1. Install [Node.js](https://nodejs.org) and create a free [MongoDB Atlas](https://www.mongodb.com/atlas) cluster.
@@ -81,7 +79,7 @@ inkwell-blog/
 - `posts`: author, title, category, content, status, likes, comments, timestamps
 
 ## Deployment
-The app is deployed as a Render Web Service (build command `npm install`, start command `npm start`) with `MONGODB_URI` and `JWT_SECRET` set as environment variables. MongoDB Atlas allows connections from Render.
+The app is deployed on Vercel. Vercel detects the Express app in `server.js` automatically, serves the `public` folder as static files and runs the API as a serverless function. `MONGODB_URI` and `JWT_SECRET` are set as environment variables in the Vercel project settings, and MongoDB Atlas allows connections from anywhere (`0.0.0.0/0`).
 
 ## Author
 Built by ASMINA-HM as part of the Codomax Digital internship.

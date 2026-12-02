@@ -15,6 +15,24 @@ const CATEGORIES = ["Technology", "Lifestyle", "Education", "Travel", "Other"];
 app.use(cors());
 app.use(express.json());
 
+/* ---------- database connection (connects once, reused on every request) ---------- */
+let dbReady = null;
+function connectDb() {
+  if (!process.env.MONGODB_URI) return Promise.reject(new Error("Missing MONGODB_URI. Add it to your .env file or your hosting environment variables."));
+  if (!dbReady) {
+    dbReady = mongoose.connect(process.env.MONGODB_URI)
+      .then(async () => { console.log("Connected to MongoDB"); await seed(); })
+      .catch((e) => { dbReady = null; throw e; });
+  }
+  return dbReady;
+}
+app.use("/api", (_req, res, next) => {
+  connectDb().then(() => next()).catch((e) => {
+    console.error("MongoDB connection failed:", e.message);
+    res.status(500).json({ error: "Database connection failed." });
+  });
+});
+
 /* ---------- database models ---------- */
 const userSchema = new mongoose.Schema({
   name: { type: String, required: true, trim: true },
@@ -210,19 +228,10 @@ app.use((err, _req, res, _next) => {
 });
 
 /* ---------- start ---------- */
-async function start() {
-  if (!process.env.MONGODB_URI) {
-    console.error("Missing MONGODB_URI. Create a .env file (copy .env.example) and add your MongoDB connection string.");
-    process.exit(1);
-  }
-  try {
-    await mongoose.connect(process.env.MONGODB_URI);
-    console.log("Connected to MongoDB");
-    await seed();
-  } catch (e) {
-    console.error("MongoDB connection failed:", e.message);
-    process.exit(1);
-  }
-  app.listen(PORT, () => console.log(`Inkwell running at http://localhost:${PORT}`));
+// "npm start" runs the server here; on Vercel the exported app is used instead.
+if (require.main === module) {
+  connectDb()
+    .then(() => app.listen(PORT, () => console.log(`Inkwell running at http://localhost:${PORT}`)))
+    .catch((e) => { console.error("MongoDB connection failed:", e.message); process.exit(1); });
 }
-start();
+module.exports = app;
