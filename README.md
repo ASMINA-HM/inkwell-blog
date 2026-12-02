@@ -2,7 +2,7 @@
 
 Inkwell is a blogging platform where people can write, publish and share blogs. It uses a Node.js and Express REST API with MongoDB, JWT authentication and a plain HTML, CSS and JavaScript frontend. Built during the Codomax Digital internship.
 
-**Live demo:** https://YOUR-APP-NAME.vercel.app
+**Live demo:** https://inkwell-blog-ochre.vercel.app
 
 ## Features
 - Register and log in (passwords hashed with bcrypt, sessions with JWT)
